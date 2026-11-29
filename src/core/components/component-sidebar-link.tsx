@@ -4,11 +4,12 @@ import type { ComponentSidebarLinkProps } from '@core/types'
 import { ComponentIcon } from '@shared/components'
 import { FOCUS_RING } from '@shared/constants'
 
-export function ComponentSidebarLink({ item, count }: ComponentSidebarLinkProps) {
+export function ComponentSidebarLink({ item, count, onNavigate }: ComponentSidebarLinkProps) {
   return (
     <NavLink
       to={item.to}
       end={item.end}
+      onClick={onNavigate}
       className={({ isActive }) =>
         cn(
           'flex items-center justify-between rounded-xl px-4 py-2 text-label-lg transition-colors',

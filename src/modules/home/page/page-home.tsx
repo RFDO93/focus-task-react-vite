@@ -10,7 +10,6 @@ import {
   HomeWeeklySummary,
 } from '@modules/home/components'
 import { useHomePage } from '@modules/home/hooks'
-import { ComponentFab, ComponentIcon } from '@shared/components'
 
 export function PageHome() {
   const home = useHomePage()
@@ -70,15 +69,6 @@ export function PageHome() {
         )}
       </div>
 
-      {/* En móvil el botón + de la barra inferior ya cumple esta función. */}
-      <div className="hidden lg:block">
-        <ComponentFab
-          icon={<ComponentIcon name="add" />}
-          label="Nueva Tarea"
-          onClick={home.openQuickAdd}
-          className="lg:right-10 lg:bottom-8"
-        />
-      </div>
       <HomeQuickAddDialog open={home.quickAddOpen} onClose={home.closeQuickAdd} />
     </>
   )

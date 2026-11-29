@@ -4,13 +4,13 @@ import { useAuth } from '@core/hooks/use-auth'
 import { useTopBarSearch } from '@core/hooks/use-top-bar-search'
 import { cn, formatLongDate, getUserDisplayName } from '@core/utils'
 import type { ComponentTopBarProps } from '@core/types'
-import { ComponentAvatar, ComponentButton, ComponentIcon, ComponentIconButton, ComponentKbd } from '@shared/components'
+import { ComponentAvatar, ComponentIcon, ComponentIconButton, ComponentKbd } from '@shared/components'
 import { FOCUS_RING } from '@shared/constants'
 import { ComponentLogo } from './component-logo'
 
-export function ComponentTopBar({ searchRef, onNewTask, onNotifications, fullWidth = false }: ComponentTopBarProps) {
+export function ComponentTopBar({ searchRef, onNotifications, onOpenMenu, fullWidth = false }: ComponentTopBarProps) {
   const { query, setQuery, submit, onKeyDown } = useTopBarSearch()
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
 
   return (
     <header
@@ -19,9 +19,19 @@ export function ComponentTopBar({ searchRef, onNewTask, onNotifications, fullWid
         !fullWidth && 'lg:left-72',
       )}
     >
-      <Link to={MAP_ROUTE_PATH.HOME} className={cn('rounded-lg', !fullWidth && 'lg:hidden', FOCUS_RING)}>
-        <ComponentLogo />
-      </Link>
+      <div className={cn('flex items-center gap-2', !fullWidth && 'lg:hidden')}>
+        <ComponentIconButton
+          aria-label="Abrir menú"
+          aria-haspopup="dialog"
+          icon={<ComponentIcon name="menu" />}
+          round
+          onClick={onOpenMenu}
+          className="lg:hidden"
+        />
+        <Link to={MAP_ROUTE_PATH.HOME} className={cn('rounded-lg', FOCUS_RING)}>
+          <ComponentLogo />
+        </Link>
+      </div>
 
       <form
         role="search"
@@ -47,16 +57,6 @@ export function ComponentTopBar({ searchRef, onNewTask, onNotifications, fullWid
           <ComponentIcon name="event" size="sm" className="text-primary" />
           <time dateTime={new Date().toISOString().slice(0, 10)}>{formatLongDate(new Date())}</time>
         </span>
-        <ComponentButton
-          size="sm"
-          onClick={onNewTask}
-          leftIcon={<ComponentIcon name="add" />}
-          aria-keyshortcuts="N"
-          aria-label="Nueva tarea"
-          className="max-sm:w-9 max-sm:px-0"
-        >
-          <span className="hidden sm:inline">Nueva Tarea</span>
-        </ComponentButton>
         <ComponentIconButton
           aria-label="Notificaciones"
           icon={<ComponentIcon name="notifications" />}
@@ -70,15 +70,6 @@ export function ComponentTopBar({ searchRef, onNewTask, onNotifications, fullWid
         >
           <ComponentAvatar name={getUserDisplayName(user)} src={user?.avatarUrl ?? undefined} ring />
         </Link>
-        {/* En escritorio el botón está en la barra lateral (salvo en modo zen, que la oculta). */}
-        <ComponentIconButton
-          aria-label="Cerrar sesión"
-          title="Cerrar sesión"
-          icon={<ComponentIcon name="logout" />}
-          round
-          onClick={() => void logout()}
-          className={cn(!fullWidth && 'lg:hidden')}
-        />
       </div>
     </header>
   )

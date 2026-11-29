@@ -98,8 +98,8 @@ export function TaskForm({
           onRepeatChange={(repeat) => onFieldChange('repeat', repeat)}
         />
 
-        {/* En móvil los botones quedan fijos sobre la barra inferior. */}
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 -mb-4 flex items-center justify-end gap-2 bg-glass p-4 backdrop-blur-xl md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
+        {/* En móvil los botones quedan fijos en la parte inferior. */}
+        <div className="sticky bottom-0 -mx-4 -mb-4 flex items-center justify-end gap-2 bg-glass p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:pb-0 backdrop-blur-xl md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
           <ComponentButton variant="ghost" onClick={onCancel} className="flex-1 md:flex-none">
             Descartar
           </ComponentButton>
