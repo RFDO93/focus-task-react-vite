@@ -1,0 +1,6 @@
+export { createTask } from './service-create-task'
+export { deleteTask } from './service-delete-task'
+export { duplicateTask } from './service-duplicate-task'
+export { getTask } from './service-get-task'
+export { getTasks } from './service-get-tasks'
+export { updateTask } from './service-update-task'
