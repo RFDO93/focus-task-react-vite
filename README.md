@@ -117,5 +117,5 @@ El proyecto sigue la skill `vite-react-typescript-conventions` (`.claude/skills/
 
 ## Documentación
 
-- [`docs/api-servicios.md`](docs/api-servicios.md): contrato completo de la API (modelos, endpoints, errores, autenticación y reglas de negocio).
+- [`api-servicios.md`](../focus-task-node-express/api-servicios.md) (vive en el repo del backend, `focus-task-node-express`): contrato completo de la API (modelos, endpoints, errores, autenticación y reglas de negocio).
 - [`docs/plan-pantallas.md`](docs/plan-pantallas.md): plan de implementación de las pantallas a partir de los diseños de Stitch.

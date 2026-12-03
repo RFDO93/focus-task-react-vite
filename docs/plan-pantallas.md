@@ -41,7 +41,7 @@ Componentes que aparecen en las pantallas (ya creados en `src/shared/components/
 `priority`, `dueDate`, `dueTime`, `completed`, `completedAt`, `subtasks[]`, `reminder`, `repeat`
 (`none|daily|weekly|monthly`), `archived`, `createdAt`, `updatedAt`.
 
-**Contratos de la API** (lo que el backend tendrá que implementar; especificación completa en [`api-servicios.md`](api-servicios.md)):
+**Contratos de la API** (lo que el backend tendrá que implementar; especificación completa en [`api-servicios.md`](../../focus-task-node-express/api-servicios.md), en el repo del backend):
 
 | Servicio (`service-*.ts`) | Endpoint futuro | Petición → Respuesta |
 |---|---|---|
