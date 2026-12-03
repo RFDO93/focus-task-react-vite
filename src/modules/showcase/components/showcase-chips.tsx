@@ -1,14 +1,13 @@
 import { useState } from 'react'
-import { LIST_DATE_PRESET } from '@modules/showcase/constants'
+import { MAP_CATEGORY_COLOR_CLASSES } from '@modules/categories/constants'
+import { LIST_DATE_PRESET, LIST_SHOWCASE_CATEGORY } from '@modules/showcase/constants'
 import type { ShowcaseDatePreset } from '@modules/showcase/types'
-import { LIST_CATEGORY, MAP_CATEGORY_DOT, MAP_CATEGORY_LABEL } from '@modules/tasks/constants'
-import type { Category } from '@modules/tasks/types'
 import { ComponentChip } from '@shared/components'
 import { ShowcaseSection } from './showcase-section'
 
 export function ShowcaseChips() {
   const [datePreset, setDatePreset] = useState<ShowcaseDatePreset>('hoy')
-  const [category, setCategory] = useState<Category>('trabajo')
+  const [category, setCategory] = useState('trabajo')
 
   return (
     <ShowcaseSection title="Chips">
@@ -27,15 +26,15 @@ export function ShowcaseChips() {
         </ComponentChip>
       </div>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Categoría">
-        {LIST_CATEGORY.map((item) => (
+        {LIST_SHOWCASE_CATEGORY.slice(0, 4).map((item) => (
           <ComponentChip
-            key={item}
+            key={item.id}
             appearance="ring"
-            dotClassName={MAP_CATEGORY_DOT[item]}
-            selected={category === item}
-            onClick={() => setCategory(item)}
+            dotClassName={MAP_CATEGORY_COLOR_CLASSES[item.color].dot}
+            selected={category === item.id}
+            onClick={() => setCategory(item.id)}
           >
-            {MAP_CATEGORY_LABEL[item]}
+            {item.name}
           </ComponentChip>
         ))}
       </div>

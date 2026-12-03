@@ -100,7 +100,7 @@ Hecho así:
 - Atajos globales: `N` (nueva tarea), `⌘K` (buscar), `Z` (modo Zen).
 
 Hecho así:
-- Rutas en `core/routes/route-app.tsx` (`createBrowserRouter` + `RouterProvider` de `react-router/dom`); paths en `MAP_ROUTE_PATH`. `/categorias` es un marcador de posición permanente; la vitrina vive en `/componentes` solo en desarrollo (carga diferida).
+- Rutas en `core/routes/route-app.tsx` (`createBrowserRouter` + `RouterProvider` de `react-router/dom`); paths en `MAP_ROUTE_PATH`. `/categorias` es la gestión de categorías del usuario (ver [`plan-categorias-frontend.md`](../../plan-categorias-frontend.md)); la vitrina vive en `/componentes` solo en desarrollo (carga diferida).
 - Páginas provisionales en `modules/{home,tasks,settings,categories}/page/`; se sustituyen en los pasos 5–8.
 - Layout en `core/components/`: `ComponentLayout`, `ComponentSidebar` (+ `ComponentSidebarLink`, `ComponentPwaStatus`, `ComponentLogo`), `ComponentTopBar`, `ComponentBottomNav` (+ `ComponentBottomNavLink`) y `ComponentRouteError` (404 y errores).
 - Hooks: `use-layout.ts` (orquestación), `use-global-shortcuts.ts`, `use-nav-counts.ts`, `use-top-bar-search.ts` (Enter → `/tareas?q=`), `use-online-status.ts`.
@@ -226,8 +226,8 @@ Hecho así:
 
 ## Decisiones pendientes
 
-- ~~**Pantalla "Categorías"**~~: resuelto — marcador de posición en `/categorias`.
-- **Categoría "Proyectos"**: el formulario la muestra en lugar de "Estudio". Hay que definir la lista final de categorías.
+- ~~**Pantalla "Categorías"**~~: resuelto — gestión de categorías en `/categorias` (ver [`plan-categorias-frontend.md`](../../plan-categorias-frontend.md)).
+- ~~**Categoría "Proyectos"**~~: resuelto — cada usuario crea las categorías que quiera; las 4 de siempre llegan por defecto.
 - **Nombre de usuario y avatar** ("Alex", "Mi Espacio"): ¿datos fijos o configurables en Ajustes?
 - **Imágenes** (logo, avatar, foto de inspiración): las URLs de Stitch son temporales; hay que añadir recursos propios en `src/core/assets/img/` (estructurales) o `src/shared/assets/img/`.
 - **"Modo Concentración / Zen"**: falta definir qué hace (ocultar el panel lateral y las tareas no urgentes).

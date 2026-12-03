@@ -1,10 +1,11 @@
-import type { Category, Priority, TaskRepeat } from './task'
+import type { Priority, TaskRepeat } from './task'
 
 /** POST /tasks — body. */
 export interface CreateTaskRequest {
   title: string
   description?: string
-  category: Category
+  /** Id de categoría, o null/ausente = sin categoría. */
+  category?: string | null
   priority: Priority
   dueDate?: string | null
   dueTime?: string | null

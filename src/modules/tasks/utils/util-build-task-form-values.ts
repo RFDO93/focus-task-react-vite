@@ -1,13 +1,20 @@
 import { DEFAULT_REMINDER_MINUTES } from '@modules/tasks/constants'
 import type { Task, TaskFormValues } from '@modules/tasks/types'
 
-/** Valores iniciales del formulario: los de la tarea al editar, o una tarea nueva para hoy. */
-export function buildTaskFormValues(task: Task | null, todayKey: string): TaskFormValues {
+/**
+ * Valores iniciales del formulario: los de la tarea al editar, o una tarea nueva para hoy
+ * en `defaultCategoryId` (por defecto, sin categoría).
+ */
+export function buildTaskFormValues(
+  task: Task | null,
+  todayKey: string,
+  defaultCategoryId: string | null = null,
+): TaskFormValues {
   if (!task) {
     return {
       title: '',
       description: '',
-      category: 'trabajo',
+      category: defaultCategoryId,
       priority: 'medium',
       dueDate: todayKey,
       dueTime: '',

@@ -1,4 +1,3 @@
-export { CategoryBadge } from './category-badge'
 export { PriorityIndicator } from './priority-indicator'
 export { PrioritySelector } from './priority-selector'
 export { TaskActiveFiltersBar } from './task-active-filters-bar'

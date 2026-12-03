@@ -1,10 +1,11 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
-import type { Category, Priority } from './task'
+import type { Priority } from './task'
 
 export interface TaskCardProps extends Omit<ComponentPropsWithRef<'article'>, 'title'> {
   title: string
   description?: string
-  category?: Category
+  /** Id de categoría; sin valor (o null) no se muestra la pill. */
+  category?: string | null
   priority?: Priority
   /** Metadato libre: hora, fecha límite, duración estimada… */
   meta?: ReactNode

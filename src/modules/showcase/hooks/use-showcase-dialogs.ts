@@ -32,7 +32,7 @@ export function useShowcaseDialogs() {
     }
     setIsSaving(true)
     try {
-      await createTask({ title, priority, category: 'personal', dueDate: toDateKey(), dueTime: time || null })
+      await createTask({ title, priority, dueDate: toDateKey(), dueTime: time || null })
       toast('Tarea guardada en Hoy')
       setTitle('')
       setTime('')

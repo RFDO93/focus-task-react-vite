@@ -1,11 +1,10 @@
 import { cn } from '@core/utils'
+import { MAP_CATEGORY_COLOR_CLASSES, UNCATEGORIZED } from '@modules/categories/constants'
+import { useCategories } from '@modules/categories/hooks'
 import {
-  LIST_CATEGORY,
   LIST_PRIORITY,
   LIST_TASK_SORT,
   LIST_TASK_STATUS_FILTER,
-  MAP_CATEGORY_DOT,
-  MAP_CATEGORY_LABEL,
   MAP_PRIORITY_LABEL,
   MAP_TASK_SORT_LABEL,
   MAP_TASK_STATUS_FILTER_LABEL,
@@ -34,6 +33,8 @@ export function TaskFiltersToolbar({
   onSortChange,
   onArchivedChange,
 }: TaskFiltersToolbarProps) {
+  const { categories } = useCategories()
+
   return (
     <div className="flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-tier1">
       <div className="flex flex-col items-stretch justify-between gap-4 lg:flex-row lg:items-center">
@@ -91,18 +92,27 @@ export function TaskFiltersToolbar({
           <ComponentChip size="sm" appearance="ring" selected={filters.category === null} onClick={() => onCategoryChange(null)}>
             Todas
           </ComponentChip>
-          {LIST_CATEGORY.map((category) => (
+          {categories.map((category) => (
             <ComponentChip
-              key={category}
+              key={category.id}
               size="sm"
               appearance="ring"
-              selected={filters.category === category}
-              dotClassName={MAP_CATEGORY_DOT[category]}
-              onClick={() => onCategoryChange(filters.category === category ? null : category)}
+              selected={filters.category === category.id}
+              dotClassName={MAP_CATEGORY_COLOR_CLASSES[category.color].dot}
+              onClick={() => onCategoryChange(filters.category === category.id ? null : category.id)}
             >
-              {MAP_CATEGORY_LABEL[category]}
+              {category.name}
             </ComponentChip>
           ))}
+          <ComponentChip
+            size="sm"
+            appearance="ring"
+            icon="label_off"
+            selected={filters.category === UNCATEGORIZED.id}
+            onClick={() => onCategoryChange(filters.category === UNCATEGORIZED.id ? null : UNCATEGORIZED.id)}
+          >
+            {UNCATEGORIZED.label}
+          </ComponentChip>
           <ComponentChip
             size="sm"
             appearance="ring"

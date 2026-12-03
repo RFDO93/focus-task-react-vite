@@ -1,0 +1,5 @@
+export { countTasksByCategory } from './util-count-tasks-by-category'
+export { formatTaskCount } from './util-format-task-count'
+export { getRovingIndex } from './util-get-roving-index'
+export { sortCategories } from './util-sort-categories'
+export { validateCategoryForm } from './util-validate-category-form'

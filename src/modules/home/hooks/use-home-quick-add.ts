@@ -5,7 +5,7 @@ import type { HomeQuickAddValues } from '@modules/home/types'
 import { useTaskMutations } from '@modules/tasks/hooks'
 import { useToast } from '@shared/hooks'
 
-const INITIAL_VALUES: HomeQuickAddValues = { title: '', category: 'trabajo', priority: 'medium', dueTime: '' }
+const INITIAL_VALUES: HomeQuickAddValues = { title: '', category: null, priority: 'medium', dueTime: '' }
 
 /** Formulario de alta rápida: crea la tarea con fecha de hoy. */
 export function useHomeQuickAdd(onDone: () => void) {

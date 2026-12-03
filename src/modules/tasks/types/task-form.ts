@@ -1,4 +1,4 @@
-import type { Category, Priority, TaskRepeat } from './task'
+import type { Priority, TaskRepeat } from './task'
 
 export type TaskFormMode = 'create' | 'edit'
 
@@ -11,7 +11,8 @@ export interface TaskFormSubtask {
 export interface TaskFormValues {
   title: string
   description: string
-  category: Category
+  /** Id de categoría, o null = sin categoría. */
+  category: string | null
   priority: Priority
   /** `YYYY-MM-DD` o cadena vacía si no tiene fecha. */
   dueDate: string

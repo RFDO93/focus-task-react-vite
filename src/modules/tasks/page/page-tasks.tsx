@@ -33,7 +33,13 @@ export function PageTasks() {
         onArchivedChange={page.setArchived}
       />
 
-      {page.hasFilters && <TaskActiveFiltersBar filters={page.filters} onReset={page.resetFilters} />}
+      {page.hasFilters && (
+        <TaskActiveFiltersBar
+          filters={page.filters}
+          onReset={page.resetFilters}
+          onClearCategory={() => page.setCategory(null)}
+        />
+      )}
 
       {page.isLoading ? (
         <div role="status" className="flex items-center justify-center gap-2 py-16 text-body-md text-muted">

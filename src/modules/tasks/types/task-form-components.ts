@@ -1,5 +1,5 @@
 import type { FormEvent, KeyboardEvent } from 'react'
-import type { Category, Task, TaskRepeat } from './task'
+import type { Task, TaskRepeat } from './task'
 import type { TaskFormErrors, TaskFormMode, TaskFormSubtask, TaskFormValues } from './task-form'
 
 export interface TaskEditorProps {
@@ -34,8 +34,8 @@ export interface TaskDateFieldProps {
 }
 
 export interface TaskCategoryPickerProps {
-  value: Category
-  onValueChange: (category: Category) => void
+  value: string | null
+  onValueChange: (categoryId: string | null) => void
 }
 
 export interface TaskFormSubtasksProps {

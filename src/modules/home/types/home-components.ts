@@ -1,4 +1,4 @@
-import type { Category, Priority, Task, TaskProgress, WeeklyStatDay } from '@modules/tasks/types'
+import type { Priority, Task, TaskProgress, WeeklyStatDay } from '@modules/tasks/types'
 import type { HomeEnergy } from './home-energy'
 import type { HomeTaskFilter, HomeTaskFilterCounts, HomeTaskSort } from './home-task-filter'
 
@@ -60,7 +60,8 @@ export interface HomeWeeklySummaryProps {
 
 export interface HomeQuickAddValues {
   title: string
-  category: Category
+  /** Id de categoría, o null = sin categoría. */
+  category: string | null
   priority: Priority
   dueTime: string
 }

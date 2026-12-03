@@ -6,7 +6,7 @@ export function HomeInspirationCard() {
     <ComponentCard padding="none" className="group overflow-hidden">
       <div
         aria-hidden
-        className="flex h-32 items-center justify-center bg-gradient-to-br from-primary-soft via-surface-muted to-cat-salud-bg transition-transform duration-500 group-hover:scale-105"
+        className="flex h-32 items-center justify-center bg-gradient-to-br from-primary-soft via-surface-muted to-cat-emerald-bg transition-transform duration-500 group-hover:scale-105"
       >
         <ComponentIcon name="local_florist" className="text-5xl text-primary/60" />
       </div>

@@ -38,14 +38,22 @@
   --priority-low-bg: #eff6ff;
   --priority-low-text: #1e40af;
 
-  --cat-trabajo-bg: #f1f5f9;
-  --cat-trabajo-text: #334155;
-  --cat-personal-bg: #eef2ff;
-  --cat-personal-text: #4338ca;
-  --cat-salud-bg: #ecfdf5;
-  --cat-salud-text: #065f46;
-  --cat-estudio-bg: #fffbeb;
-  --cat-estudio-text: #92400e;
+  --cat-slate-bg: #f1f5f9;
+  --cat-slate-text: #334155;
+  --cat-indigo-bg: #eef2ff;
+  --cat-indigo-text: #4338ca;
+  --cat-emerald-bg: #ecfdf5;
+  --cat-emerald-text: #065f46;
+  --cat-amber-bg: #fffbeb;
+  --cat-amber-text: #92400e;
+  --cat-rose-bg: #fff1f2;
+  --cat-rose-text: #9f1239;
+  --cat-sky-bg: #f0f9ff;
+  --cat-sky-text: #075985;
+  --cat-violet-bg: #f5f3ff;
+  --cat-violet-text: #5b21b6;
+  --cat-orange-bg: #fff7ed;
+  --cat-orange-text: #9a3412;
 
   --glass: rgb(255 255 255 / 0.88);
   --inverse-surface: #213145;
@@ -94,14 +102,22 @@
   --priority-low-bg: rgb(96 165 250 / 0.14);
   --priority-low-text: #93c5fd;
 
-  --cat-trabajo-bg: rgb(148 163 184 / 0.16);
-  --cat-trabajo-text: #cbd5e1;
-  --cat-personal-bg: rgb(99 102 241 / 0.18);
-  --cat-personal-text: #a5b4fc;
-  --cat-salud-bg: rgb(16 185 129 / 0.16);
-  --cat-salud-text: #6ee7b7;
-  --cat-estudio-bg: rgb(251 191 36 / 0.14);
-  --cat-estudio-text: #fcd34d;
+  --cat-slate-bg: rgb(148 163 184 / 0.16);
+  --cat-slate-text: #cbd5e1;
+  --cat-indigo-bg: rgb(99 102 241 / 0.18);
+  --cat-indigo-text: #a5b4fc;
+  --cat-emerald-bg: rgb(16 185 129 / 0.16);
+  --cat-emerald-text: #6ee7b7;
+  --cat-amber-bg: rgb(251 191 36 / 0.14);
+  --cat-amber-text: #fcd34d;
+  --cat-rose-bg: rgb(244 63 94 / 0.16);
+  --cat-rose-text: #fda4af;
+  --cat-sky-bg: rgb(14 165 233 / 0.16);
+  --cat-sky-text: #7dd3fc;
+  --cat-violet-bg: rgb(139 92 246 / 0.18);
+  --cat-violet-text: #c4b5fd;
+  --cat-orange-bg: rgb(249 115 22 / 0.16);
+  --cat-orange-text: #fdba74;
 
   --glass: rgb(11 19 38 / 0.88);
   --inverse-surface: #dae2fd;
@@ -197,14 +213,22 @@
   --color-priority-low-bg: var(--priority-low-bg);
   --color-priority-low-text: var(--priority-low-text);
 
-  --color-cat-trabajo-bg: var(--cat-trabajo-bg);
-  --color-cat-trabajo-text: var(--cat-trabajo-text);
-  --color-cat-personal-bg: var(--cat-personal-bg);
-  --color-cat-personal-text: var(--cat-personal-text);
-  --color-cat-salud-bg: var(--cat-salud-bg);
-  --color-cat-salud-text: var(--cat-salud-text);
-  --color-cat-estudio-bg: var(--cat-estudio-bg);
-  --color-cat-estudio-text: var(--cat-estudio-text);
+  --color-cat-slate-bg: var(--cat-slate-bg);
+  --color-cat-slate-text: var(--cat-slate-text);
+  --color-cat-indigo-bg: var(--cat-indigo-bg);
+  --color-cat-indigo-text: var(--cat-indigo-text);
+  --color-cat-emerald-bg: var(--cat-emerald-bg);
+  --color-cat-emerald-text: var(--cat-emerald-text);
+  --color-cat-amber-bg: var(--cat-amber-bg);
+  --color-cat-amber-text: var(--cat-amber-text);
+  --color-cat-rose-bg: var(--cat-rose-bg);
+  --color-cat-rose-text: var(--cat-rose-text);
+  --color-cat-sky-bg: var(--cat-sky-bg);
+  --color-cat-sky-text: var(--cat-sky-text);
+  --color-cat-violet-bg: var(--cat-violet-bg);
+  --color-cat-violet-text: var(--cat-violet-text);
+  --color-cat-orange-bg: var(--cat-orange-bg);
+  --color-cat-orange-text: var(--cat-orange-text);
 
   --shadow-tier1: var(--shadow-tier1);
   --shadow-tier2: var(--shadow-tier2);

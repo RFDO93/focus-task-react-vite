@@ -4,7 +4,7 @@ import type { ComponentBadgeProps, ComponentBadgeTone } from '@shared/types'
 const TONE_CLASSES: Record<ComponentBadgeTone, string> = {
   neutral: 'bg-surface-muted text-muted',
   primary: 'bg-primary-soft text-primary',
-  success: 'bg-cat-salud-bg text-cat-salud-text',
+  success: 'bg-cat-emerald-bg text-cat-emerald-text',
   warning: 'bg-priority-medium-bg text-priority-medium-text',
 }
 

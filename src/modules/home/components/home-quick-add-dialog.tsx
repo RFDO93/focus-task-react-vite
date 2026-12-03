@@ -1,14 +1,19 @@
 import { useId } from 'react'
+import { UNCATEGORIZED } from '@modules/categories/constants'
+import { useCategories } from '@modules/categories/hooks'
 import { useHomeQuickAdd } from '@modules/home/hooks/use-home-quick-add'
 import type { HomeQuickAddDialogProps } from '@modules/home/types'
 import { PrioritySelector } from '@modules/tasks/components'
-import { LIST_CATEGORY, MAP_CATEGORY_LABEL } from '@modules/tasks/constants'
-import type { Category } from '@modules/tasks/types'
 import { ComponentButton, ComponentDialog, ComponentInput, ComponentSelect } from '@shared/components'
 
 export function HomeQuickAddDialog({ open, onClose }: HomeQuickAddDialogProps) {
   const formId = useId()
   const { values, onChange, error, isSubmitting, onSubmit, close } = useHomeQuickAdd(onClose)
+  const { categories } = useCategories()
+  const categoryOptions = [
+    { value: '', label: UNCATEGORIZED.label },
+    ...categories.map((category) => ({ value: category.id, label: category.name })),
+  ]
 
   return (
     <ComponentDialog
@@ -41,9 +46,9 @@ export function HomeQuickAddDialog({ open, onClose }: HomeQuickAddDialogProps) {
           />
           <ComponentSelect
             label="Categoría"
-            value={values.category}
-            onChange={(event) => onChange('category', event.target.value as Category)}
-            options={LIST_CATEGORY.map((category) => ({ value: category, label: MAP_CATEGORY_LABEL[category] }))}
+            value={values.category ?? ''}
+            onChange={(event) => onChange('category', event.target.value || null)}
+            options={categoryOptions}
           />
           <div className="flex flex-col gap-1.5">
             <span className="text-label-md text-fg">Prioridad</span>

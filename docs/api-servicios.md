@@ -58,6 +58,10 @@ Los mensajes deben estar **en español** y ser aptos para mostrar al usuario.
 | 9 | `exportData` | `GET /data/export` | — → `DataBackup` | Ajustes: exportar JSON/CSV, copia local |
 | 10 | `importData` | `POST /data/import` | `DataBackup` → `ImportDataResult` | Ajustes: importar, restaurar copia local |
 | 11 | `resetData` | `DELETE /data` | — → `204` | Ajustes: «Restablecer todo» |
+| 12 | `getCategories` | `GET /categories` | — → `Category[]` | Selector de categoría, filtros, gestión de categorías |
+| 13 | `createCategory` | `POST /categories` | `CreateCategoryRequest` → `Category` | Gestión de categorías |
+| 14 | `updateCategory` | `PATCH /categories/:id` | `UpdateCategoryRequest` → `Category` | Renombrar, cambiar color/icono, reordenar |
+| 15 | `deleteCategory` | `DELETE /categories/:id` | — → `204` | Gestión de categorías |
 
 **Prioridad para el backend:** 1, 3, 4, 5, 7 y 8 son imprescindibles para usar la app; 6, 9, 10 y 11 para Detalle y Ajustes; 2 es opcional hoy.
 
@@ -71,7 +75,7 @@ Fuente: `src/modules/tasks/types/task.ts`, `src/core/types/settings.ts`, `src/mo
 
 | Tipo | Valores |
 |---|---|
-| `Category` | `"trabajo"`, `"personal"`, `"salud"`, `"estudio"` |
+| `CategoryColor` | `"slate"`, `"indigo"`, `"emerald"`, `"amber"`, `"rose"`, `"sky"`, `"violet"`, `"orange"` (paleta cerrada; los valores visuales viven en el frontend) |
 | `Priority` | `"high"`, `"medium"`, `"low"` (orden de mayor a menor) |
 | `TaskRepeat` | `"none"`, `"daily"`, `"weekly"`, `"monthly"` |
 | `ThemeMode` | `"light"`, `"dark"`, `"auto"` |
@@ -79,7 +83,7 @@ Fuente: `src/modules/tasks/types/task.ts`, `src/core/types/settings.ts`, `src/mo
 | `TaskStatusFilter` | `"all"`, `"today"`, `"upcoming"`, `"completed"`, `"overdue"` |
 | `TaskSort` | `"date-asc"`, `"priority-desc"`, `"alpha-asc"`, `"created-desc"` |
 
-> La lista de categorías está pendiente de decisión (¿«Proyectos» en lugar de «Estudio»?). Conviene que el backend la tenga en un único sitio.
+> Las categorías ya no son un enumerado: cada usuario tiene las suyas (ver §3.5).
 
 ### 3.2 `Task`
 
@@ -88,7 +92,7 @@ Fuente: `src/modules/tasks/types/task.ts`, `src/core/types/settings.ts`, `src/mo
 | `id` | `string` | Único. Lo asigna el servidor. El frontend genera UUID v4 para subtareas nuevas (ver §4.4). |
 | `title` | `string` | Obligatorio, no vacío, guardado con `trim()`. El formulario limita a **120** caracteres. |
 | `description` | `string` | Puede ser `""`. Texto plano con saltos de línea. |
-| `category` | `Category` | |
+| `category` | `string \| null` | Id de una categoría del usuario (§3.5), o `null` = sin categoría. |
 | `priority` | `Priority` | |
 | `dueDate` | `string \| null` | Fecha **local** `YYYY-MM-DD`, o `null` si no tiene fecha. |
 | `dueTime` | `string \| null` | Hora `HH:mm` (24 h), o `null`. Solo tiene sentido con `dueDate`. |
@@ -149,8 +153,9 @@ Ejemplo:
 
 ```ts
 interface DataBackup {
-  version: 1
+  version: 2           // se siguen aceptando copias version 1 (sin categorías)
   exportedAt: string   // ISO 8601
+  categories: Omit<Category, 'taskCount'>[]   // solo en version 2
   tasks: Task[]        // todas, incluidas archivadas
   settings: Settings
 }
@@ -158,8 +163,27 @@ interface DataBackup {
 interface ImportDataResult {
   imported: number     // tareas añadidas
   skipped: number      // tareas cuyo id ya existía (no se duplican)
+  categoriesImported: number   // categorías nuevas añadidas (el cliente lo puede ignorar)
 }
 ```
+
+### 3.5 `Category`
+
+Categorías **por usuario**. Al registrarse se crean las 4 por defecto, con ids fijos que coinciden con el antiguo enumerado:
+`trabajo` (Trabajo, `slate`, `work`), `personal` (Personal, `indigo`, `person`), `salud` (Salud, `emerald`, `favorite`), `estudio` (Estudio, `amber`, `school`).
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `id` | `string` | Slug para las 4 por defecto; UUID para las nuevas. Lo asigna el servidor. |
+| `name` | `string` | 1–40 caracteres, guardado con `trim()`. Único por usuario sin distinguir mayúsculas ni tildes. |
+| `color` | `CategoryColor` | |
+| `icon` | `string \| null` | Nombre de Material Symbols (`[a-z0-9_]`, máx. 40), p. ej. `"work"`. |
+| `order` | `number` | Posición en la lista (entero ≥ 0). |
+| `taskCount` | `number` | Tareas **no archivadas** con esta categoría. Solo lectura. |
+| `createdAt` | `string` | ISO 8601. |
+| `updatedAt` | `string` | ISO 8601. |
+
+Máximo **50** categorías por usuario.
 
 ---
 
@@ -172,7 +196,7 @@ Query (todos opcionales; valores desconocidos se **ignoran**, no dan error):
 | Parámetro | Tipo | Efecto |
 |---|---|---|
 | `status` | `TaskStatusFilter` | Filtra por estado relativo a hoy (ver §5.1). |
-| `category` | `Category` | Solo esa categoría. |
+| `category` | `string` | Id de categoría: solo esa categoría. `none`: solo tareas sin categoría. Un id desconocido devuelve `[]`. |
 | `priority` | `Priority` | Solo esa prioridad. |
 | `q` | `string` | Busca en `title` + `description`, sin distinguir mayúsculas ni tildes (ver §5.4). |
 | `sort` | `TaskSort` | Orden (ver §5.2). Por defecto `date-asc`. |
@@ -195,8 +219,8 @@ Cuerpo `CreateTaskRequest`:
 | Campo | Tipo | Obligatorio | Por defecto si falta |
 |---|---|---|---|
 | `title` | `string` | **sí** | — |
-| `category` | `Category` | **sí** | — |
 | `priority` | `Priority` | **sí** | — |
+| `category` | `string \| null` | no | `null` (si viene un id, debe ser una categoría del usuario) |
 | `description` | `string` | no | `""` |
 | `dueDate` | `string \| null` | no | `null` |
 | `dueTime` | `string \| null` | no | `null` |
@@ -213,7 +237,7 @@ Ejemplo (alta rápida de Inicio):
 ```
 
 Respuesta: `200` o `201` con la `Task` creada completa.
-Errores: `400` (cuerpo no es objeto), `422` «El título es obligatorio» / «Categoría no válida» / «Prioridad no válida».
+Errores: `400` (cuerpo no es objeto), `422` «El título es obligatorio» / «Categoría no válida» (id que no existe para el usuario) / «Prioridad no válida».
 
 > Validación del cliente, no exigida al servidor: al **crear**, la fecha no puede ser anterior a hoy. El servidor puede aceptarla (importaciones, otras zonas horarias).
 
@@ -224,6 +248,7 @@ Cuerpo `UpdateTaskRequest`: **cualquier subconjunto** de `title`, `description`,
 Reglas (las mismas que aplica el cliente de forma optimista; `applyTaskChanges` en `src/modules/tasks/utils/util-apply-task-changes.ts`):
 
 - `updatedAt = ahora` siempre.
+- `category` acepta el id de una categoría del usuario (`422` «Categoría no válida» si no existe) o `null` para dejarla sin categoría.
 - `title` se guarda con `trim()`; si viene, no puede quedar vacío (`422`).
 - Si `completed` cambia: `true` → `completedAt = ahora`; `false` → `completedAt = null`. Si no cambia, `completedAt` se conserva.
 - `subtasks` **reemplaza el array completo**. Las subtareas nuevas creadas al editar llegan con un `id` generado por el cliente (UUID v4 o `base36-aleatorio`); el servidor debe **aceptarlo y conservarlo** (o devolver la tarea con los ids definitivos: el cliente se queda con la respuesta).
@@ -271,7 +296,7 @@ El cliente aplica el cambio de forma optimista y lo revierte si la petición fal
 
 ### 4.9 `GET /data/export` — exportar copia
 
-Respuesta `200`: `DataBackup` con **todas** las tareas (incluidas archivadas) y los ajustes actuales; `version: 1`, `exportedAt = ahora`.
+Respuesta `200`: `DataBackup` con **todas** las categorías, **todas** las tareas (incluidas archivadas) y los ajustes actuales; `version: 2`, `exportedAt = ahora`.
 El cliente genera a partir de ella el archivo `.json`, el `.csv` y la «copia local» del navegador.
 
 ### 4.10 `POST /data/import` — importar copia
@@ -280,18 +305,53 @@ Cuerpo: `DataBackup` (el cliente ya valida que sea JSON con `version: 1`, `tasks
 
 Reglas:
 
+- Se acepta `version: 1` (sin categorías) y `version: 2`. Antes de importar se crean las 4 categorías por defecto que falten.
+- **v2:** las categorías cuyo `id` no existe se añaden; si su nombre coincide con una categoría existente, no se añade y sus tareas pasan a la existente.
+- Una tarea cuya `category` no existe para el usuario se importa **sin categoría** (`null`).
 - Las tareas cuyo `id` **ya existe se omiten** (no se duplican ni se sobrescriben).
 - Las demás se añaden **tal cual** (conservan `id`, fechas y estado).
 - Los `settings` de la copia **sobrescriben** los actuales (fusión clave a clave).
 
-Respuesta `200`: `ImportDataResult`, p. ej. `{ "imported": 12, "skipped": 3 }`.
+Respuesta `200`: `ImportDataResult`, p. ej. `{ "imported": 12, "skipped": 3, "categoriesImported": 1 }`.
 `422` «El archivo no es una copia válida de Focus Task» si la estructura no es válida.
 Tras responder, el cliente vuelve a pedir `GET /tasks` y `GET /settings`.
 
 ### 4.11 `DELETE /data` — restablecer todo
 
-Borra **todas** las tareas y devuelve los ajustes a los valores por defecto. Respuesta **`204`**.
+Borra **todas** las tareas y categorías, vuelve a crear las 4 categorías por defecto y devuelve los ajustes a los valores por defecto. Respuesta **`204`**.
 (La «copia local» vive en el navegador y no se ve afectada.)
+
+### 4.12 `GET /categories` — listar categorías
+
+Respuesta `200`: `Category[]` ordenada por `order` (y `createdAt` como desempate), con `taskCount`.
+
+```json
+[
+  { "id": "trabajo", "name": "Trabajo", "color": "slate", "icon": "work", "order": 0, "taskCount": 5,
+    "createdAt": "2026-11-20T10:00:00.000Z", "updatedAt": "2026-11-20T10:00:00.000Z" },
+  { "id": "0b6f…", "name": "Hogar", "color": "rose", "icon": "home", "order": 4, "taskCount": 0,
+    "createdAt": "2026-12-03T09:12:00.000Z", "updatedAt": "2026-12-03T09:12:00.000Z" }
+]
+```
+
+### 4.13 `POST /categories` — crear categoría
+
+Cuerpo `CreateCategoryRequest`: `{ "name": "Hogar", "color": "rose", "icon": "home" }` (`icon` opcional, por defecto `null`).
+
+El servidor asigna `id` (UUID), `order` = último + 1 y `taskCount: 0`. Respuesta **`201`** con la `Category`.
+Errores: `400` (cuerpo no es objeto), `422` «El nombre es obligatorio» / «Color no válido» / «Icono no válido» / «Has alcanzado el máximo de 50 categorías», `409` «Ya existe una categoría con ese nombre».
+
+### 4.14 `PATCH /categories/:id` — actualizar categoría
+
+Cuerpo `UpdateCategoryRequest`: cualquier subconjunto de `name`, `color`, `icon` (`null` lo quita) y `order`. Las claves desconocidas se ignoran.
+Respuesta `200`: la `Category` actualizada. Errores: `404` «La categoría no existe», `409` nombre duplicado, `422` validación.
+
+> Reordenar: el cliente envía un `PATCH { "order": n }` por cada categoría que cambia de posición.
+
+### 4.15 `DELETE /categories/:id` — eliminar categoría
+
+Sus tareas (también las archivadas) pasan a `category: null`; no se borra ninguna tarea. Las categorías por defecto se pueden borrar como cualquier otra.
+Respuesta **`204`**. `404` «La categoría no existe».
 
 ---
 

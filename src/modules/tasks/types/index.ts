@@ -1,4 +1,3 @@
-export type * from './category-badge'
 export type * from './date-preset'
 export type * from './priority-indicator'
 export type * from './priority-selector'

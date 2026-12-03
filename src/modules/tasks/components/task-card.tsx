@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { cn } from '@core/utils'
+import { CategoryBadge } from '@modules/categories/components'
 import type { TaskCardProps } from '@modules/tasks/types'
 import { ComponentCard, ComponentCheckbox } from '@shared/components'
-import { CategoryBadge } from './category-badge'
 import { PriorityIndicator } from './priority-indicator'
 
 export function TaskCard({
@@ -55,7 +55,7 @@ export function TaskCard({
 
           {hasMeta && (
             <div className="flex flex-wrap items-center gap-2">
-              {category && <CategoryBadge category={category} />}
+              {category && <CategoryBadge categoryId={category} />}
               {priority && <PriorityIndicator priority={priority} appearance="badge" />}
               {meta && (
                 <span className="inline-flex items-center gap-1 text-body-sm text-muted tabular-nums [&_svg]:size-3.5 [&_.icon]:text-sm">

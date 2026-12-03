@@ -1,5 +1,6 @@
 import type { ChangeEvent, Ref } from 'react'
-import type { Category, Priority, Task } from './task'
+import type { CategoryFilter } from '@modules/categories/types'
+import type { Priority, Task } from './task'
 import type { TaskSort, TaskStatusFilter } from './task-filters'
 import type { TaskGroupKey } from './task-group'
 import type { TaskListFilters } from './task-list-filters'
@@ -20,7 +21,7 @@ export interface TaskFiltersToolbarProps {
   onSearchChange: (event: ChangeEvent<HTMLInputElement>) => void
   onSearchClear: () => void
   onStatusChange: (status: TaskStatusFilter) => void
-  onCategoryChange: (category: Category | null) => void
+  onCategoryChange: (category: CategoryFilter | null) => void
   onPriorityChange: (priority: Priority | null) => void
   onSortChange: (sort: TaskSort) => void
   onArchivedChange: (archived: boolean) => void
@@ -29,6 +30,8 @@ export interface TaskFiltersToolbarProps {
 export interface TaskActiveFiltersBarProps {
   filters: TaskListFilters
   onReset: () => void
+  /** Quita solo el filtro de categoría (p. ej. si la categoría ya no existe). */
+  onClearCategory: () => void
 }
 
 export interface TaskListItemProps {

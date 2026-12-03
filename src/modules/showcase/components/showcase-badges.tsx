@@ -1,5 +1,7 @@
-import { CategoryBadge, PriorityIndicator } from '@modules/tasks/components'
-import { LIST_CATEGORY, LIST_PRIORITY } from '@modules/tasks/constants'
+import { CategoryPill } from '@modules/categories/components'
+import { LIST_SHOWCASE_CATEGORY } from '@modules/showcase/constants'
+import { PriorityIndicator } from '@modules/tasks/components'
+import { LIST_PRIORITY } from '@modules/tasks/constants'
 import { ComponentBadge } from '@shared/components'
 import { ShowcaseSection } from './showcase-section'
 
@@ -7,9 +9,10 @@ export function ShowcaseBadges() {
   return (
     <ShowcaseSection title="Badges y prioridad">
       <div className="flex flex-wrap items-center gap-2">
-        {LIST_CATEGORY.map((category) => (
-          <CategoryBadge key={category} category={category} />
+        {LIST_SHOWCASE_CATEGORY.map((category) => (
+          <CategoryPill key={category.id} category={category} />
         ))}
+        <CategoryPill category={null} />
         <ComponentBadge tone="primary">Hoy</ComponentBadge>
         <ComponentBadge tone="success">Completada</ComponentBadge>
         <ComponentBadge tone="warning">Pendiente</ComponentBadge>

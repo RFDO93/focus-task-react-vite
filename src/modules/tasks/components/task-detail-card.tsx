@@ -2,11 +2,11 @@ import { useId } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '@core/hooks/use-auth'
 import { cn, formatRelativeTime, getUserDisplayName } from '@core/utils'
+import { CategoryBadge } from '@modules/categories/components'
 import type { TaskDetailCardProps } from '@modules/tasks/types'
 import { getShortTaskId } from '@modules/tasks/utils'
 import { ComponentBadge, ComponentCard, ComponentCheckbox, ComponentIcon, ComponentIconButton } from '@shared/components'
 import { FOCUS_RING } from '@shared/constants'
-import { CategoryBadge } from './category-badge'
 import { PriorityIndicator } from './priority-indicator'
 import { TaskMetricsStrip } from './task-metrics-strip'
 import { TaskSubtaskChecklist } from './task-subtask-checklist'
@@ -32,7 +32,7 @@ export function TaskDetailCard({
       <div className="relative flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <CategoryBadge category={task.category} />
+            <CategoryBadge categoryId={task.category} />
             <PriorityIndicator priority={task.priority} appearance="badge" />
             {task.archived && <ComponentBadge>Archivada</ComponentBadge>}
             {readOnly && <ComponentBadge tone="primary">Vista previa</ComponentBadge>}

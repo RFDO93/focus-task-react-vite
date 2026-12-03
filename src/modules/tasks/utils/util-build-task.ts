@@ -12,7 +12,7 @@ export function buildTask(input: CreateTaskRequest, { id, now, createId }: Build
     id,
     title: input.title.trim(),
     description: input.description?.trim() ?? '',
-    category: input.category,
+    category: input.category ?? null,
     priority: input.priority,
     dueDate: input.dueDate ?? null,
     dueTime: input.dueTime ?? null,

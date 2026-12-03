@@ -1,6 +1,6 @@
-export type Priority = 'high' | 'medium' | 'low'
+import type { CategoryId } from '@modules/categories/types'
 
-export type Category = 'trabajo' | 'personal' | 'salud' | 'estudio'
+export type Priority = 'high' | 'medium' | 'low'
 
 export type TaskRepeat = 'none' | 'daily' | 'weekly' | 'monthly'
 
@@ -14,7 +14,8 @@ export interface Task {
   id: string
   title: string
   description: string
-  category: Category
+  /** Id de una categoría del usuario, o null = sin categoría. */
+  category: CategoryId | null
   priority: Priority
   /** `YYYY-MM-DD` en hora local, o null si no tiene fecha. */
   dueDate: string | null

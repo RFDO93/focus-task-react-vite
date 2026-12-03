@@ -8,7 +8,7 @@ import {
   register as registerService,
   updateMe,
 } from '@core/services'
-import { tasksStore } from '@core/store'
+import { categoriesStore, tasksStore } from '@core/store'
 import type {
   AuthResponse,
   AuthSession,
@@ -22,6 +22,7 @@ import { getErrorMessage } from '@core/utils'
 /** Vacía las cachés de datos del usuario anterior para no mostrarlos a otra cuenta. */
 function clearUserData() {
   tasksStore.setState(() => ({ status: 'idle', tasks: [], error: null }))
+  categoriesStore.setState(() => ({ status: 'idle', categories: [], error: null }))
 }
 
 function initialSession(): AuthSession {

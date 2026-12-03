@@ -1,11 +1,8 @@
-import { LIST_CATEGORY, MAP_CATEGORY_LABEL } from '@modules/tasks/constants'
+import { LIST_SHOWCASE_CATEGORY } from '@modules/showcase/constants'
 import { ComponentIcon, ComponentInput, ComponentSelect, ComponentTextarea } from '@shared/components'
 import { ShowcaseSection } from './showcase-section'
 
-const CATEGORY_OPTIONS = LIST_CATEGORY.map((category) => ({
-  value: category,
-  label: MAP_CATEGORY_LABEL[category],
-}))
+const CATEGORY_OPTIONS = LIST_SHOWCASE_CATEGORY.map((category) => ({ value: category.id, label: category.name }))
 
 export function ShowcaseFields() {
   return (

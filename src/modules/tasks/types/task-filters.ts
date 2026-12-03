@@ -1,4 +1,5 @@
-import type { Category, Priority } from './task'
+import type { CategoryFilter } from '@modules/categories/types'
+import type { Priority } from './task'
 
 /** Estado calculado de una tarea respecto a hoy. `someday` = sin fecha. */
 export type TaskStatus = 'completed' | 'overdue' | 'today' | 'upcoming' | 'someday'
@@ -10,7 +11,8 @@ export type TaskSort = 'date-asc' | 'priority-desc' | 'alpha-asc' | 'created-des
 
 export interface TaskFilters {
   status?: TaskStatusFilter
-  category?: Category
+  /** Id de categoría, o `'none'` = sin categoría. */
+  category?: CategoryFilter
   priority?: Priority
   /** Búsqueda por texto en título y descripción. */
   q?: string
