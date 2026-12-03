@@ -4,12 +4,12 @@ import type { Priority, TaskRepeat } from './task'
 export interface CreateTaskRequest {
   title: string
   description?: string
-  /** Id de categoría, o null/ausente = sin categoría. */
-  category?: string | null
+  /** Ids de categorías (máx. 5); vacío o ausente = sin categoría. */
+  categories?: string[]
   priority: Priority
   dueDate?: string | null
   dueTime?: string | null
-  subtasks?: { title: string; completed?: boolean }[]
+  subtasks?: { title: string; completed?: boolean; note?: string }[]
   reminder?: number | null
   repeat?: TaskRepeat
 }

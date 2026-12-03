@@ -19,6 +19,9 @@ export interface TaskFormProps {
   onAddSubtask: () => void
   onToggleSubtask: (id: string) => void
   onRemoveSubtask: (id: string) => void
+  onRenameSubtask: (id: string, title: string) => void
+  onReorderSubtasks: (activeId: string, overId: string) => void
+  onSubtaskNoteChange: (id: string, note: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onKeyDown: (event: KeyboardEvent<HTMLFormElement>) => void
   onCancel: () => void
@@ -34,8 +37,11 @@ export interface TaskDateFieldProps {
 }
 
 export interface TaskCategoryPickerProps {
-  value: string | null
-  onValueChange: (categoryId: string | null) => void
+  /** Ids seleccionados; vacío = sin categoría. */
+  value: string[]
+  onValueChange: (categoryIds: string[]) => void
+  /** Abre el diálogo para crear una categoría sin salir del formulario. */
+  onCreate: () => void
 }
 
 export interface TaskFormSubtasksProps {
@@ -45,6 +51,9 @@ export interface TaskFormSubtasksProps {
   onAdd: () => void
   onToggle: (id: string) => void
   onRemove: (id: string) => void
+  onRename: (id: string, title: string) => void
+  onReorder: (activeId: string, overId: string) => void
+  onNoteChange: (id: string, note: string) => void
 }
 
 export interface TaskFormOptionsProps {
@@ -56,3 +65,17 @@ export interface TaskFormOptionsProps {
   onRepeatChange: (repeat: TaskRepeat) => void
 }
 
+
+export interface TaskSubtaskTitleCounterProps {
+  length: number
+  className?: string
+}
+
+export interface TaskSubtaskTitleEditorProps {
+  /** Etiqueta accesible del campo. */
+  label: string
+  initialValue: string
+  onCancel: () => void
+  /** Recibe el título ya recortado; resuelve a `true` si se guardó (entonces se cierra el editor). */
+  onSubmit: (title: string) => boolean | Promise<boolean>
+}

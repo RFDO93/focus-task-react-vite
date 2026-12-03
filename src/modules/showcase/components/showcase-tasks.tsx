@@ -86,7 +86,7 @@ export function ShowcaseTasks() {
               key={task.id}
               title={task.title}
               description={task.description}
-              category={task.category}
+              categories={task.categories}
               priority={task.priority}
               meta={
                 <>

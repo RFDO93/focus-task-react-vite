@@ -30,14 +30,16 @@ async function updateCategory(id: string, changes: UpdateCategoryRequest): Promi
   }
 }
 
-/** Optimista sobre categorías y tareas: las tareas de la categoría quedan sin categoría. Si falla, revierte ambas. */
+/** Optimista sobre categorías y tareas: se quita la categoría de sus tareas. Si falla, revierte ambas. */
 async function deleteCategory(id: string): Promise<void> {
   const previousCategories = categoriesStore.getState().categories
   const previousTasks = tasksStore.getState().tasks
   setCategories((categories) => categories.filter((item) => item.id !== id))
   tasksStore.setState((state) => ({
     ...state,
-    tasks: state.tasks.map((task) => (task.category === id ? { ...task, category: null } : task)),
+    tasks: state.tasks.map((task) =>
+      task.categories.includes(id) ? { ...task, categories: task.categories.filter((item) => item !== id) } : task,
+    ),
   }))
   try {
     await deleteCategoryService(id)

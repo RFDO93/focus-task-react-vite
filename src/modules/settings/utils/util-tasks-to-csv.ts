@@ -25,7 +25,9 @@ export function tasksToCsv(
       task.id,
       task.title,
       task.description,
-      task.category ? (categoriesById.get(task.category)?.name ?? task.category) : UNCATEGORIZED.label,
+      task.categories.length > 0
+        ? task.categories.map((id) => categoriesById.get(id)?.name ?? id).join(', ')
+        : UNCATEGORIZED.label,
       MAP_PRIORITY_LABEL[task.priority],
       task.dueDate,
       task.dueTime,

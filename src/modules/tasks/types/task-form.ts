@@ -1,4 +1,4 @@
-import type { Priority, TaskRepeat } from './task'
+import type { Observation, Priority, TaskRepeat } from './task'
 
 export type TaskFormMode = 'create' | 'edit'
 
@@ -6,13 +6,16 @@ export interface TaskFormSubtask {
   id: string
   title: string
   completed: boolean
+  note: string
+  /** Solo se editan desde el detalle; el formulario las conserva. */
+  observations?: Observation[]
 }
 
 export interface TaskFormValues {
   title: string
   description: string
-  /** Id de categoría, o null = sin categoría. */
-  category: string | null
+  /** Ids de categorías (máx. `TASK_CATEGORY_LIMIT`); vacío = sin categoría. */
+  categories: string[]
   priority: Priority
   /** `YYYY-MM-DD` o cadena vacía si no tiene fecha. */
   dueDate: string

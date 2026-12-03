@@ -8,9 +8,12 @@ import { CategoryIconPicker } from './category-icon-picker'
 import { CategoryPill } from './category-pill'
 
 /** Crear o editar una categoría. Hoja inferior en móvil, panel lateral en escritorio. */
-export function CategoryFormDialog({ open, category, onClose }: CategoryFormDialogProps) {
+export function CategoryFormDialog({ open, category, onClose, onSaved }: CategoryFormDialogProps) {
   const formId = useId()
-  const { values, errors, formError, isSubmitting, setField, onSubmit } = useCategoryForm(category, onClose)
+  const { values, errors, formError, isSubmitting, setField, onSubmit } = useCategoryForm(category, (saved) => {
+    onSaved?.(saved)
+    onClose()
+  })
 
   return (
     <ComponentDialog
