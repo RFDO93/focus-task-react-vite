@@ -11,7 +11,12 @@ export function filterTasks(tasks: readonly Task[], params: GetTasksParams, toda
   const filtered = tasks.filter((task) => {
     if (task.archived && !params.includeArchived) return false
     if (params.status && !matchesStatusFilter(task, params.status, todayKey)) return false
-    if (params.category && task.category !== (params.category === UNCATEGORIZED.id ? null : params.category)) return false
+    // Equivalente a GET /tasks: la tarea contiene la categoría; «sin categoría» = lista vacía.
+    if (params.category) {
+      const matches =
+        params.category === UNCATEGORIZED.id ? task.categories.length === 0 : task.categories.includes(params.category)
+      if (!matches) return false
+    }
     if (params.priority && task.priority !== params.priority) return false
     if (query && !normalizeText(`${task.title} ${task.description}`).includes(query)) return false
     return true

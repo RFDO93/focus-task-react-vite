@@ -11,7 +11,7 @@ export function HomeTaskItem({ task, todayKey, onToggle, onSnooze, onOpen }: Hom
     <TaskCard
       title={task.title}
       description={task.description || undefined}
-      category={task.category}
+      categories={task.categories}
       priority={task.completed ? undefined : task.priority}
       completed={task.completed}
       clampDescription

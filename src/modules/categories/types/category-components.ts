@@ -45,6 +45,8 @@ export interface CategoryFormDialogProps {
   /** Categoría a editar, o null para crear una nueva. */
   category: Category | null
   onClose: () => void
+  /** Se llama con la categoría guardada, antes de cerrar. */
+  onSaved?: (category: Category) => void
 }
 
 export interface CategoryColorPickerProps {

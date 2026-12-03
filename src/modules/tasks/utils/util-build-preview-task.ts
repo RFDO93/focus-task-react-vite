@@ -9,6 +9,7 @@ export function buildPreviewTask(values: TaskFormValues, base: Task | null, nowI
     completed: base?.completed ?? false,
     completedAt: base?.completedAt ?? null,
     archived: base?.archived ?? false,
+    observations: base?.observations ?? [],
     createdAt: base?.createdAt ?? nowIso,
     updatedAt: nowIso,
     ...changes,

@@ -15,7 +15,7 @@ function initialValues(category: Category | null): CategoryFormValues {
 }
 
 /** Valores, validación y guardado del diálogo crear/editar categoría. */
-export function useCategoryForm(category: Category | null, onDone: () => void) {
+export function useCategoryForm(category: Category | null, onDone: (saved: Category) => void) {
   const toast = useToast()
   const { categories } = useCategories()
   const { createCategory, updateCategory } = useCategoryMutations()
@@ -43,10 +43,9 @@ export function useCategoryForm(category: Category | null, onDone: () => void) {
     const input = { name: values.name.trim(), color: values.color, icon: values.icon }
     setIsSubmitting(true)
     try {
-      if (category) await updateCategory(category.id, input)
-      else await createCategory(input)
+      const saved = category ? await updateCategory(category.id, input) : await createCategory(input)
       toast({ message: category ? 'Categoría actualizada' : 'Categoría creada', tone: 'success', icon: 'category' })
-      onDone()
+      onDone(saved)
     } catch (reason) {
       // 409 (nombre repetido) y 422 se muestran en el propio diálogo.
       if (reason instanceof ApiError && reason.status === 409) setErrors({ name: reason.message })

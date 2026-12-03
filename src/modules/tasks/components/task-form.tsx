@@ -1,4 +1,7 @@
-import { TASK_TITLE_MAX_LENGTH } from '@modules/tasks/constants'
+import { useState } from 'react'
+import { CategoryFormDialog } from '@modules/categories/components'
+import { useToast } from '@shared/hooks'
+import { TASK_CATEGORY_LIMIT, TASK_TITLE_MAX_LENGTH } from '@modules/tasks/constants'
 import type { TaskFormProps } from '@modules/tasks/types'
 import { ComponentButton, ComponentCard, ComponentIcon, ComponentInput, ComponentTextarea } from '@shared/components'
 import { PrioritySelector } from './priority-selector'
@@ -19,10 +22,23 @@ export function TaskForm({
   onAddSubtask,
   onToggleSubtask,
   onRemoveSubtask,
+  onRenameSubtask,
+  onReorderSubtasks,
+  onSubtaskNoteChange,
   onSubmit,
   onKeyDown,
   onCancel,
 }: TaskFormProps) {
+  const toast = useToast()
+  const [categoryDialogOpen, setCategoryDialogOpen] = useState(false)
+  /** Se incrementa en cada apertura para reiniciar el formulario del diálogo. */
+  const [categoryDialogSession, setCategoryDialogSession] = useState(0)
+
+  const openCategoryDialog = () => {
+    setCategoryDialogSession((session) => session + 1)
+    setCategoryDialogOpen(true)
+  }
+
   return (
     <ComponentCard padding="none" className="overflow-clip shadow-tier2">
       <div className="flex items-center gap-3 bg-surface-muted p-4 md:p-6">
@@ -78,7 +94,11 @@ export function TaskForm({
           <PrioritySelector value={values.priority} onValueChange={(priority) => onFieldChange('priority', priority)} />
         </fieldset>
 
-        <TaskCategoryPicker value={values.category} onValueChange={(category) => onFieldChange('category', category)} />
+        <TaskCategoryPicker
+          value={values.categories}
+          onValueChange={(categories) => onFieldChange('categories', categories)}
+          onCreate={openCategoryDialog}
+        />
 
         <TaskFormSubtasks
           subtasks={values.subtasks}
@@ -87,6 +107,9 @@ export function TaskForm({
           onAdd={onAddSubtask}
           onToggle={onToggleSubtask}
           onRemove={onRemoveSubtask}
+          onRename={onRenameSubtask}
+          onReorder={onReorderSubtasks}
+          onNoteChange={onSubtaskNoteChange}
         />
 
         <TaskFormOptions
@@ -114,6 +137,25 @@ export function TaskForm({
           </ComponentButton>
         </div>
       </form>
+
+      {/* Fuera del <form> de la tarea: el diálogo tiene su propio formulario y no debe enviar la tarea. */}
+      <CategoryFormDialog
+        key={categoryDialogSession}
+        open={categoryDialogOpen}
+        category={null}
+        onClose={() => setCategoryDialogOpen(false)}
+        onSaved={(category) => {
+          // La nueva se añade a la selección si queda hueco.
+          if (values.categories.length < TASK_CATEGORY_LIMIT) {
+            onFieldChange('categories', [...values.categories, category.id])
+          } else {
+            toast({
+              message: `La tarea ya tiene ${TASK_CATEGORY_LIMIT} categorías: quita una para añadir «${category.name}».`,
+              icon: 'info',
+            })
+          }
+        }}
+      />
     </ComponentCard>
   )
 }

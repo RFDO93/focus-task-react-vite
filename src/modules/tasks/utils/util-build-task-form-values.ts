@@ -3,18 +3,18 @@ import type { Task, TaskFormValues } from '@modules/tasks/types'
 
 /**
  * Valores iniciales del formulario: los de la tarea al editar, o una tarea nueva para hoy
- * en `defaultCategoryId` (por defecto, sin categoría).
+ * en `defaultCategoryIds` (por defecto, sin categoría).
  */
 export function buildTaskFormValues(
   task: Task | null,
   todayKey: string,
-  defaultCategoryId: string | null = null,
+  defaultCategoryIds: string[] = [],
 ): TaskFormValues {
   if (!task) {
     return {
       title: '',
       description: '',
-      category: defaultCategoryId,
+      categories: defaultCategoryIds,
       priority: 'medium',
       dueDate: todayKey,
       dueTime: '',
@@ -27,11 +27,11 @@ export function buildTaskFormValues(
   return {
     title: task.title,
     description: task.description,
-    category: task.category,
+    categories: task.categories,
     priority: task.priority,
     dueDate: task.dueDate ?? '',
     dueTime: task.dueTime ?? '',
-    subtasks: task.subtasks.map((subtask) => ({ ...subtask })),
+    subtasks: task.subtasks.map((subtask) => ({ ...subtask, note: subtask.note ?? '' })),
     reminderEnabled: task.reminder !== null,
     reminder: task.reminder ?? DEFAULT_REMINDER_MINUTES,
     repeat: task.repeat,

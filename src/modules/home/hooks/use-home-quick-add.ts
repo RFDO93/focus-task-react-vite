@@ -41,7 +41,8 @@ export function useHomeQuickAdd(onDone: () => void) {
     try {
       await createTask({
         title,
-        category: values.category,
+        // El alta rápida elige una sola categoría.
+        categories: values.category ? [values.category] : [],
         priority: values.priority,
         dueDate: toDateKey(),
         dueTime: values.dueTime || null,

@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { generatePath, useNavigate } from 'react-router'
+import { generatePath, useLocation, useNavigate } from 'react-router'
 import { MAP_ROUTE_PATH } from '@core/constants'
 import { useNow } from '@core/hooks/use-now'
 import { getErrorMessage, isTypingTarget, toDateKey } from '@core/utils'
-import type { Task } from '@modules/tasks/types'
+import type { Task, TaskNavigationState } from '@modules/tasks/types'
 import { countTasksByStatus, filterTasks, getWeekProgress, groupTasks } from '@modules/tasks/utils'
 import { useToast } from '@shared/hooks'
 import { useTaskListFilters } from './use-task-list-filters'
@@ -13,6 +13,7 @@ import { useTasks } from './use-tasks'
 /** Lista completa: filtros en la URL, grupos, contadores y acciones por tarea. */
 export function useTasksPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const toast = useToast()
   const now = useNow()
   const todayKey = toDateKey(now)
@@ -94,7 +95,11 @@ export function useTasksPage() {
     error: status === 'error' ? error : null,
     reload: () => void reload(),
     handleToggle,
-    handleOpen: (task: Task) => navigate(generatePath(MAP_ROUTE_PATH.TASK_DETAIL, { id: task.id })),
+    // Guarda la URL del listado (con filtros) para que el detalle pueda volver a ella.
+    handleOpen: (task: Task) =>
+      navigate(generatePath(MAP_ROUTE_PATH.TASK_DETAIL, { id: task.id }), {
+        state: { from: location.pathname + location.search } satisfies TaskNavigationState,
+      }),
     handleEdit: (task: Task) => navigate(generatePath(MAP_ROUTE_PATH.TASK_EDIT, { id: task.id })),
     handleCreate: () => navigate(MAP_ROUTE_PATH.TASK_NEW),
     taskToDelete,

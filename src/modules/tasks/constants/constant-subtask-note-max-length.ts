@@ -1,0 +1,1 @@
+export const SUBTASK_NOTE_MAX_LENGTH = 1000

@@ -1,5 +1,7 @@
 export { addDays } from './util-add-days'
+export { applyMarkdownFormat } from './util-apply-markdown-format'
 export { cn } from './util-cn'
+export { continueMarkdownList } from './util-continue-markdown-list'
 export { createId } from './util-create-id'
 export { describedBy } from './util-described-by'
 export { focusFirstError } from './util-focus-first-error'

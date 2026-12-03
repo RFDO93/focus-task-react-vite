@@ -8,7 +8,7 @@ import { PriorityIndicator } from './priority-indicator'
 export function TaskCard({
   title,
   description,
-  category,
+  categories = [],
   priority,
   meta,
   completed,
@@ -19,7 +19,7 @@ export function TaskCard({
   ...props
 }: TaskCardProps) {
   const titleId = useId()
-  const hasMeta = Boolean(category || priority || meta)
+  const hasMeta = Boolean(categories.length > 0 || priority || meta)
 
   return (
     <ComponentCard interactive padding="none" className={cn('p-4 md:p-5', className)}>
@@ -55,7 +55,9 @@ export function TaskCard({
 
           {hasMeta && (
             <div className="flex flex-wrap items-center gap-2">
-              {category && <CategoryBadge categoryId={category} />}
+              {categories.map((categoryId) => (
+                <CategoryBadge key={categoryId} categoryId={categoryId} />
+              ))}
               {priority && <PriorityIndicator priority={priority} appearance="badge" />}
               {meta && (
                 <span className="inline-flex items-center gap-1 text-body-sm text-muted tabular-nums [&_svg]:size-3.5 [&_.icon]:text-sm">
