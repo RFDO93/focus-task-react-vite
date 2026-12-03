@@ -9,6 +9,7 @@ import { ComponentBadge, ComponentCard, ComponentCheckbox, ComponentIcon, Compon
 import { FOCUS_RING } from '@shared/constants'
 import { PriorityIndicator } from './priority-indicator'
 import { TaskMetricsStrip } from './task-metrics-strip'
+import { TaskObservationList } from './task-observation-list'
 import { TaskSubtaskChecklist } from './task-subtask-checklist'
 
 export function TaskDetailCard({
@@ -18,6 +19,13 @@ export function TaskDetailCard({
   readOnly = false,
   onToggle,
   onToggleSubtask,
+  onSubtaskNoteSave,
+  onSubtaskTitleSave,
+  onSubtaskReorder,
+  onSubtaskDelete,
+  onObservationAdd,
+  onObservationEdit,
+  onObservationDelete,
   onDuplicate,
   onRequestDelete,
   editHref,
@@ -32,7 +40,11 @@ export function TaskDetailCard({
       <div className="relative flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <CategoryBadge categoryId={task.category} />
+            {task.categories.length > 0 ? (
+              task.categories.map((categoryId) => <CategoryBadge key={categoryId} categoryId={categoryId} />)
+            ) : (
+              <CategoryBadge categoryId={null} />
+            )}
             <PriorityIndicator priority={task.priority} appearance="badge" />
             {task.archived && <ComponentBadge>Archivada</ComponentBadge>}
             {readOnly && <ComponentBadge tone="primary">Vista previa</ComponentBadge>}
@@ -96,7 +108,39 @@ export function TaskDetailCard({
         </div>
 
         <TaskMetricsStrip task={task} now={now} todayKey={todayKey} />
-        <TaskSubtaskChecklist subtasks={task.subtasks} readOnly={readOnly} onToggle={onToggleSubtask} />
+        <TaskSubtaskChecklist
+          subtasks={task.subtasks}
+          now={now}
+          readOnly={readOnly}
+          onToggle={onToggleSubtask}
+          onNoteSave={onSubtaskNoteSave}
+          onTitleSave={onSubtaskTitleSave}
+          onReorder={onSubtaskReorder}
+          onDelete={onSubtaskDelete}
+          onObservationAdd={onObservationAdd}
+          onObservationEdit={onObservationEdit}
+          onObservationDelete={onObservationDelete}
+        />
+
+        <section aria-label="Observaciones de la tarea" className="flex flex-col gap-2">
+          <h3 className="flex flex-wrap items-center gap-2 text-label-lg text-fg">
+            Observaciones
+            {(task.observations ?? []).length > 0 && (
+              <span className="rounded-full bg-primary-soft px-2 py-0.5 text-label-sm whitespace-nowrap text-primary tabular-nums">
+                {(task.observations ?? []).length}
+              </span>
+            )}
+          </h3>
+          <TaskObservationList
+            observations={task.observations ?? []}
+            now={now}
+            readOnly={readOnly}
+            ownerLabel={task.title}
+            onAdd={onObservationAdd && ((text) => onObservationAdd(null, text))}
+            onEdit={onObservationEdit && ((id, text) => onObservationEdit(null, id, text))}
+            onDelete={onObservationDelete && ((id) => onObservationDelete(null, id))}
+          />
+        </section>
 
         <footer className="flex flex-col items-start justify-between gap-2 text-muted sm:flex-row sm:items-center">
           <span className="flex items-center gap-1 text-body-sm">

@@ -8,7 +8,7 @@ export function PageTaskDetail() {
   return (
     <div className="mx-auto max-w-4xl">
       <title>{task ? `${task.title} · Focus Task` : 'Detalle de tarea · Focus Task'}</title>
-      <TaskPageHeader title="Gestión de Tarea" taskId={task?.id} />
+      <TaskPageHeader title="Gestión de Tarea" taskId={task?.id} backHref={detail.listHref} />
 
       {!task ? (
         <TaskPageStatus
@@ -25,6 +25,13 @@ export function PageTaskDetail() {
             now={detail.now}
             onToggle={detail.handleToggle}
             onToggleSubtask={detail.handleToggleSubtask}
+            onSubtaskNoteSave={detail.handleSubtaskNoteSave}
+            onSubtaskTitleSave={detail.handleSubtaskTitleSave}
+            onSubtaskReorder={detail.handleSubtaskReorder}
+            onSubtaskDelete={detail.handleSubtaskDelete}
+            onObservationAdd={detail.handleObservationAdd}
+            onObservationEdit={detail.handleObservationEdit}
+            onObservationDelete={detail.handleObservationDelete}
             onDuplicate={detail.handleDuplicate}
             onRequestDelete={detail.openDelete}
             editHref={detail.editHref}

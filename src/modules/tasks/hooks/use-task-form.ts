@@ -8,6 +8,7 @@ import type { Task, TaskFormErrors, TaskFormMode, TaskFormValues } from '@module
 import {
   buildPreviewTask,
   buildTaskFormValues,
+  moveSubtask,
   toCreateTaskRequest,
   toUpdateTaskRequest,
   validateTaskForm,
@@ -46,7 +47,7 @@ export function useTaskForm(mode: TaskFormMode, task: Task | null) {
   const onAddSubtask = () => {
     const title = subtaskDraft.trim()
     if (!title) return
-    setValues((current) => ({ ...current, subtasks: [...current.subtasks, { id: createId(), title, completed: false }] }))
+    setValues((current) => ({ ...current, subtasks: [...current.subtasks, { id: createId(), title, completed: false, note: '' }] }))
     setSubtaskDraft('')
   }
 
@@ -57,6 +58,24 @@ export function useTaskForm(mode: TaskFormMode, task: Task | null) {
         subtask.id === id ? { ...subtask, completed: !subtask.completed } : subtask,
       ),
     }))
+
+  const onSubtaskNoteChange = (id: string, note: string) =>
+    setValues((current) => ({
+      ...current,
+      subtasks: current.subtasks.map((subtask) => (subtask.id === id ? { ...subtask, note } : subtask)),
+    }))
+
+  const onRenameSubtask = (id: string, title: string) => {
+    const trimmed = title.trim()
+    if (!trimmed) return
+    setValues((current) => ({
+      ...current,
+      subtasks: current.subtasks.map((subtask) => (subtask.id === id ? { ...subtask, title: trimmed } : subtask)),
+    }))
+  }
+
+  const onReorderSubtasks = (activeId: string, overId: string) =>
+    setValues((current) => ({ ...current, subtasks: moveSubtask(current.subtasks, activeId, overId) }))
 
   const onRemoveSubtask = (id: string) =>
     setValues((current) => ({ ...current, subtasks: current.subtasks.filter((subtask) => subtask.id !== id) }))
@@ -71,7 +90,7 @@ export function useTaskForm(mode: TaskFormMode, task: Task | null) {
     // Una subtarea escrita pero no añadida también se guarda.
     const draft = subtaskDraft.trim()
     const toSave: TaskFormValues = draft
-      ? { ...values, subtasks: [...values.subtasks, { id: createId(), title: draft, completed: false }] }
+      ? { ...values, subtasks: [...values.subtasks, { id: createId(), title: draft, completed: false, note: '' }] }
       : values
 
     const nextErrors = validateTaskForm(toSave, mode, todayKey)
@@ -126,6 +145,9 @@ export function useTaskForm(mode: TaskFormMode, task: Task | null) {
     onAddSubtask,
     onToggleSubtask,
     onRemoveSubtask,
+    onRenameSubtask,
+    onReorderSubtasks,
+    onSubtaskNoteChange,
     onSubmit: (event: FormEvent<HTMLFormElement>) => void onSubmit(event),
     onKeyDown,
     onCancel,

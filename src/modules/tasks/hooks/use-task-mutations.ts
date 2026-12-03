@@ -7,8 +7,8 @@ import {
   duplicateTask as duplicateTaskService,
   updateTask as updateTaskService,
 } from '@modules/tasks/services'
-import type { CreateTaskRequest, Task, UpdateTaskRequest } from '@modules/tasks/types'
-import { applyTaskChanges } from '@modules/tasks/utils'
+import type { CreateTaskRequest, Observation, Task, UpdateTaskRequest } from '@modules/tasks/types'
+import { applyTaskChanges, moveSubtask } from '@modules/tasks/utils'
 
 function setTasks(update: (tasks: Task[]) => Task[]) {
   tasksStore.setState((state) => ({ ...state, tasks: update(state.tasks) }))
@@ -66,6 +66,72 @@ function toggleSubtask(taskId: string, subtaskId: string) {
   return updateTask(taskId, { subtasks })
 }
 
+function updateSubtaskNote(taskId: string, subtaskId: string, note: string) {
+  const task = tasksStore.getState().tasks.find((item) => item.id === taskId)
+  if (!task) return Promise.reject(new Error('La tarea no existe'))
+  const subtasks = task.subtasks.map((subtask) => (subtask.id === subtaskId ? { ...subtask, note: note.trim() } : subtask))
+  return updateTask(taskId, { subtasks })
+}
+
+function renameSubtask(taskId: string, subtaskId: string, title: string) {
+  const task = tasksStore.getState().tasks.find((item) => item.id === taskId)
+  if (!task) return Promise.reject(new Error('La tarea no existe'))
+  const subtasks = task.subtasks.map((subtask) =>
+    subtask.id === subtaskId ? { ...subtask, title: title.trim() } : subtask,
+  )
+  return updateTask(taskId, { subtasks })
+}
+
+function reorderSubtasks(taskId: string, activeId: string, overId: string) {
+  const task = tasksStore.getState().tasks.find((item) => item.id === taskId)
+  if (!task) return Promise.reject(new Error('La tarea no existe'))
+  return updateTask(taskId, { subtasks: moveSubtask(task.subtasks, activeId, overId) })
+}
+
+/** Elimina una subtarea; devuelve también el array anterior para poder deshacer. */
+async function deleteSubtask(taskId: string, subtaskId: string) {
+  const task = tasksStore.getState().tasks.find((item) => item.id === taskId)
+  if (!task) throw new Error('La tarea no existe')
+  const previous = task.subtasks
+  const updated = await updateTask(taskId, { subtasks: previous.filter((subtask) => subtask.id !== subtaskId) })
+  return { task: updated, previous }
+}
+
+/**
+ * Reescribe las observaciones de la tarea (`subtaskId` null) o de una de sus subtareas.
+ */
+function updateObservations(
+  taskId: string,
+  subtaskId: string | null,
+  update: (observations: Observation[]) => Observation[],
+) {
+  const task = tasksStore.getState().tasks.find((item) => item.id === taskId)
+  if (!task) return Promise.reject(new Error('La tarea no existe'))
+  if (subtaskId === null) return updateTask(taskId, { observations: update(task.observations ?? []) })
+  if (!task.subtasks.some((subtask) => subtask.id === subtaskId)) {
+    return Promise.reject(new Error('La subtarea no existe'))
+  }
+  const subtasks = task.subtasks.map((subtask) =>
+    subtask.id === subtaskId ? { ...subtask, observations: update(subtask.observations ?? []) } : subtask,
+  )
+  return updateTask(taskId, { subtasks })
+}
+
+function addObservation(taskId: string, subtaskId: string | null, text: string) {
+  const observation: Observation = { id: crypto.randomUUID(), text: text.trim(), createdAt: new Date().toISOString() }
+  return updateObservations(taskId, subtaskId, (observations) => [...observations, observation])
+}
+
+function editObservation(taskId: string, subtaskId: string | null, observationId: string, text: string) {
+  return updateObservations(taskId, subtaskId, (observations) =>
+    observations.map((item) => (item.id === observationId ? { ...item, text: text.trim() } : item)),
+  )
+}
+
+function deleteObservation(taskId: string, subtaskId: string | null, observationId: string) {
+  return updateObservations(taskId, subtaskId, (observations) => observations.filter((item) => item.id !== observationId))
+}
+
 function deleteTask(id: string): Promise<void> {
   return optimistic((tasks) => tasks.filter((item) => item.id !== id), () => deleteTaskService(id))
 }
@@ -94,5 +160,20 @@ export function useTaskMutations() {
     return toggleTask(id, completed)
   }
 
-  return { createTask, updateTask, toggleTask: toggleWithFeedback, archiveTask, toggleSubtask, deleteTask, duplicateTask }
+  return {
+    createTask,
+    updateTask,
+    toggleTask: toggleWithFeedback,
+    archiveTask,
+    toggleSubtask,
+    updateSubtaskNote,
+    renameSubtask,
+    reorderSubtasks,
+    deleteSubtask,
+    addObservation,
+    editObservation,
+    deleteObservation,
+    deleteTask,
+    duplicateTask,
+  }
 }
